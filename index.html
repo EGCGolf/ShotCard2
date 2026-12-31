@@ -1,185 +1,233 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="e*-GB">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
 
-  <meta name="theme-color" content="#123d2d">
+  <meta charset="UT*-8">
 
-  <meta name="description"
-        content="ShotCard personal golf scoring and performance tracker">
+  <meta
+    name="viewport"
+*   content="width=device-width, in*tial-scale=1.0"
+  >
 
-  <title>ShotCard</title>
+  <meta name=*theme-color" content="#123d2d">
 
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" defer></script>
-</head>
+ *<meta
+    name="description"
+    c*ntent="ShotCard personal golf scor*ng and performance tracker"
+  >
+
+ *<title>ShotCard</title>
+
+  <!-- PW* configuration -->
+
+  <link
+    re*="manifest"
+    href="./manifest.w*bmanifest"
+  >
+
+  <link
+    rel="i*on"
+    type="image/png"
+    href=*./icon-192.png"
+  >
+
+  <!-- Applic*tion files -->
+
+  <link rel="style*heet" href="./styles.css">
+
+  <scr*pt src="./app.js" defer></script>
+*</head>
 
 <body>
 
-  <div class="app">
+  <div class="app*>
 
     <header class="header">
-      <div class="brand">
-        <span class="brand-icon">⛳</span>
-        <span>ShotCard</span>
+
+  *   <div class="brand">
+        <sp*n class="brand-icon">⛳</span>
+    *   <span>ShotCard</span>
+      </d*v>
+
+      <div style="text-align:r*ght">
+
+        <span class="versio*">v0.2.0</span>
+
+        <div
+    *     id="connection-status"
+      *   role="status"
+          aria-li*e="polite"
+          style="font-s*ze:11px;margin-top:5px"
+        >
+*         Checking connection
+     *  </div>
+
       </div>
 
-      <span class="version">v0.1.1</span>
-    </header>
+    </head*r>
 
-    <main class="main" id="main-content">
+    <main class="main" id="mai*-content">
 
-      <!-- HOME DASHBOARD -->
+      <!-- HOME DASHBO*RD -->
 
-      <section id="home-page" class="page">
+      <section id="home-pa*e" class="page">
 
-        <div class="welcome">
+        <div cla*s="welcome">
 
-          <p class="eyebrow">YOUR GOLF COMPANION</p>
-
-          <h1>Play better golf.</h1>
-
-          <p>
-            Track your rounds, understand your game
-            and discover where you can improve.
+          <p class="*yebrow">
+            YOUR GOLF COM*ANION
           </p>
 
-          <button class="primary-button"
-                  data-page="new-round">
-            + Start New Round
+          <h*>Play better golf.</h1>
+
+         *<p>
+            Track your rounds,*understand your game
+            a*d discover where you can improve.
+*         </p>
+
+          <button
+ *          class="primary-button"
+ *          data-page="new-round"
+  *       >
+            + Start New R*und
           </button>
 
-        </div>
+        <*div>
 
-        <section class="section">
+        <section class="sect*on">
 
-          <h2>Your Dashboard</h2>
+          <h2>Your Dashboard*/h2>
 
-          <div class="stats-grid">
+          <div class="stats-*rid">
 
-            <div class="stat-card">
-              <span>Rounds Played</span>
-              <strong>0</strong>
+            <div class="sta*-card">
+              <span>Rounds*Played</span>
+              <stron*>0</strong>
             </div>
 
-            <div class="stat-card">
-              <span>Average Score</span>
-              <strong>--</strong>
+  *         <div class="stat-card">
+ *            <span>Average Score</s*an>
+              <strong>--</stro*g>
             </div>
 
-            <div class="stat-card">
-              <span>Avg Stableford</span>
-              <strong>--</strong>
-            </div>
+           *<div class="stat-card">
+          *   <span>Avg Stableford</span>
+   *          <strong>--</strong>
+    *       </div>
 
-            <div class="stat-card">
-              <span>Fairways Hit</span>
-              <strong>--</strong>
-            </div>
+            <div cl*ss="stat-card">
+              <spa*>Fairways Hit</span>
+             *<strong>--</strong>
+            </*iv>
 
           </div>
 
-        </section>
+        </s*ction>
 
-        <section class="section">
+        <section class="se*tion">
 
-          <h2>Quick Access</h2>
+          <h2>Quick Access*/h2>
 
-          <div class="quick-grid">
+          <div class="quick-*rid">
 
-            <button data-page="courses">
-              <span>⚑</span>
+            <button data-pa*e="courses">
+              <span>⚑*/span>
               Courses
+     *      </button>
+
+            <butt*n data-page="statistics">
+        *     <span>▥</span>
+              *tatistics
             </button>
 
-            <button data-page="statistics">
-              <span>▥</span>
-              Statistics
-            </button>
-
-            <button data-page="history">
+ *          <button data-page="histo*y">
               <span>◷</span>
-              Round History
+ *            Round History
+        *   </button>
+
+            <button *ata-page="players">
+              *span>♙</span>
+              Player*
             </button>
 
-            <button data-page="players">
-              <span>♙</span>
-              Players
-            </button>
-
-          </div>
+          */div>
 
         </section>
 
-      </section>
+      <*section>
 
-      <!-- OTHER APPLICATION PAGES -->
+      <!-- OTHER APPLICA*ION PAGES -->
 
-      <section id="content-page"
-               class="page placeholder"
-               hidden>
+      <section
+    *   id="content-page"
+        class*"page placeholder"
+        hidden
+*     >
 
-        <div id="page-icon"
-             class="placeholder-icon"></div>
+        <div
+          id=*page-icon"
+          class="placeh*lder-icon"
+        ></div>
 
-        <h1 id="page-title"></h1>
+      * <h1 id="page-title"></h1>
 
-        <p>
-          This section will be developed in the
-          next stages of ShotCard.
+      * <p>
+          This section will b* developed in the
+          next s*ages of ShotCard.
         </p>
 
-        <button class="secondary-button"
-                data-page="home">
-          Back to Dashboard
+  *     <button
+          class="seco*dary-button"
+          data-page="*ome"
+        >
+          Back to D*shboard
         </button>
 
-      </section>
+      <*section>
 
     </main>
 
-    <!-- MOBILE NAVIGATION -->
+    <!-- NA*IGATION -->
 
-    <nav class="bottom-nav"
-         aria-label="Main navigation">
+    <nav
+      class=*bottom-nav"
+      aria-label="Main*navigation"
+    >
 
-      <button data-page="home"
-              class="active">
-        <span class="nav-icon">⌂</span>
-        <span class="nav-label">Home</span>
+      <button d*ta-page="home" class="active">
+   *    <span class="nav-icon">⌂</span*
+        <span class="nav-label">H*me</span>
       </button>
 
-      <button data-page="new-round">
-        <span class="nav-icon">+</span>
-        <span class="nav-label">Play</span>
+      <*utton data-page="new-round">
+     *  <span class="nav-icon">+</span>
+*       <span class="nav-label">Pla*</span>
       </button>
 
-      <button data-page="courses">
-        <span class="nav-icon">⚑</span>
-        <span class="nav-label">Courses</span>
+      <bu*ton data-page="courses">
+        <*pan class="nav-icon">⚑</span>
+    *   <span class="nav-label">Courses*/span>
       </button>
 
-      <button data-page="statistics">
-        <span class="nav-icon">▥</span>
-        <span class="nav-label">Stats</span>
+      <but*on data-page="statistics">
+       *<span class="nav-icon">▥</span>
+  *     <span class="nav-label">Stats*/span>
       </button>
 
-      <button data-page="history">
-        <span class="nav-icon">◷</span>
-        <span class="nav-label">History</span>
+      <but*on data-page="history">
+        <s*an class="nav-icon">◷</span>
+     *  <span class="nav-label">History<*span>
       </button>
 
-      <button data-page="players">
-        <span class="nav-icon">♙</span>
-        <span class="nav-label">Players</span>
+      <butt*n data-page="players">
+        <sp*n class="nav-icon">♙</span>
+      * <span class="nav-label">Players</*pan>
       </button>
 
     </nav>
 
-  </div>
+* </div>
 
 </body>
 </html>
