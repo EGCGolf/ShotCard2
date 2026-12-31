@@ -1,137 +1,231 @@
 /*
   ShotCard
-  Version 0.1
+  Version 0.2.*
 
-  Application navigation
+  Navigation and PWA functionali*y
 */
 
 "use strict";
 
-const pages = {
+const pages =*{
+
   home: {
     title: "Home",
-    icon: "⌂"
+  * icon: "⌂"
   },
 
   "new-round": {
-    title: "New Round",
-    icon: "+"
+*   title: "New Round",
+    icon: "*"
   },
 
   courses: {
-    title: "Courses",
+    title: "C*urses",
     icon: "⚑"
   },
 
-  statistics: {
+  stat*stics: {
     title: "Statistics",
-    icon: "▥"
+*   icon: "▥"
   },
 
   history: {
-    title: "Round History",
-    icon: "◷"
+  * title: "Round History",
+    icon:*"◷"
   },
 
   players: {
-    title: "Players",
+    title: *Players",
     icon: "♙"
   }
+
 };
 
 /*
-  Display selected page
+  Page navigation
 */
 
-function showPage(pageName) {
+function sh*wPage(pageName) {
 
-  if (!Object.hasOwn(pages, pageName)) {
-    pageName = "home";
+  if (!Object.h*sOwn(pages, pageName)) {
+    pageN*me = "home";
   }
 
-  const homePage =
-    document.getElementById("home-page");
+  const homePage*=
+    document.getElementById("hom*-page");
 
   const contentPage =
-    document.getElementById("content-page");
+  * document.getElementById("content-*age");
 
   const pageTitle =
-    document.getElementById("page-title");
+    do*ument.getElementById("page-title")*
 
   const pageIcon =
-    document.getElementById("page-icon");
+    document.*etElementById("page-icon");
 
-  if (pageName === "home") {
+  if *pageName === "home") {
 
-    homePage.hidden = false;
-    contentPage.hidden = true;
+    homePa*e.hidden = false;
+    contentPage.*idden = true;
 
   } else {
 
-    homePage.hidden = true;
-    contentPage.hidden = false;
+    hom*Page.hidden = true;
+    contentPag*.hidden = false;
 
-    pageTitle.textContent =
-      pages[pageName].title;
+    pageTitle.te*tContent =
+      pages[pageName].t*tle;
 
     pageIcon.textContent =
-      pages[pageName].icon;
+ *    pages[pageName].icon;
+
   }
 
-  /*
-    Update navigation
-  */
-
-  document
-    .querySelectorAll(".bottom-nav button")
-    .forEach(button => {
+  *ocument
+    .querySelectorAll(".bo*tom-nav button")
+    .forEach(butt*n => {
 
       const isActive =
-        button.dataset.page === pageName;
+   *    button.dataset.page === pageNa*e;
 
-      button.classList.toggle(
-        "active",
-        isActive
-      );
+      button.classList.toggle(*        "active",
+        isActive*      );
 
       if (isActive) {
-        button.setAttribute(
-          "aria-current",
-          "page"
-        );
-      } else {
-        button.removeAttribute(
-          "aria-current"
-        );
-      }
 
+ *      button.setAttribute(
+       *  "aria-current",
+          "page"*        );
+
+      } else {
+
+      * button.removeAttribute(
+         *"aria-current"
+        );
+
+      }*
     });
 
-  window.scrollTo(0, 0);
+  window.scrollTo(0, 0);*
 }
 
 /*
   Handle navigation clicks
 */
 
-document.addEventListener("click", event => {
+document.addEventListener("clic*", event => {
 
   const button =
-    event.target.closest("[data-page]");
+  * event.target.closest("[data-page]*);
 
   if (!button) {
     return;
-  }
+ *}
 
-  const pageName =
-    button.dataset.page;
-
-  showPage(pageName);
+  showPage(button.dataset.page)*
 
 });
 
 /*
-  Initialise application
+  Online / offline indic*tor
+*/
+
+function updateConnectionS*atus() {
+
+  const indicator =
+    document.getElementById("connection-status");
+
+  if (!indicator) {
+    return;
+  }
+
+  if (navigator.onLine) {
+
+    indicator.textContent = "● Online";
+    indicator.style.color = "#b8e8c2";
+
+  } else {
+
+    indicator.textContent = "● Offline";
+    indicator.style.color = "#ffd27a";
+
+  }
+
+}
+
+window.addEventListener(
+  "online",
+  updateConnectionStatus
+);
+
+window.addEventListener(
+  "offline",
+  updateConnectionStatus
+);
+
+/*
+  Register service worker
+*/
+
+async function registerServiceWorker() {
+
+  if (!("serviceWorker" in navigator)) {
+
+    console.warn(
+      "Service workers are not supported."
+    );
+
+    return;
+  }
+
+  try {
+
+    const registration =
+      await navigator.serviceWorker.register(
+        "./sw.js",
+        {
+          scope: "./",
+          updateViaCache: "none"
+        }
+      );
+
+    console.log(
+      "ShotCard service worker registered."
+    );
+
+    /*
+      Check for a newer application version
+      when the application opens online.
+    */
+
+    if (navigator.onLine) {
+
+      registration.update().catch(error => {
+        console.warn(
+          "Update check unavailable:",
+          error
+        );
+      });
+
+    }
+
+  } catch (error) {
+
+    console.error(
+      "Service worker registration failed:",
+      error
+    );
+
+  }
+
+}
+
+/*
+  Initialise ShotCard
 */
 
 showPage("home");
+
+updateConnectionStatus();
+
+registerServiceWorker();
